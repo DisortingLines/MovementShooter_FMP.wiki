@@ -36,7 +36,7 @@ Here are the exposed variables for the Player Controller script. You shouldn't n
 
 **Slide Force (float)** determines how much force is applied to the rigid-body when initiating a slide.
 
-**Slide Drag (float)** determines how much resistance is applied to a slide, just as the regular Drag variable is used on regular movement. ***This stacks on top of regular drag, so to increase slide distance by lessening friction, set this as a negative value.***
+**Slide Drag (float)** determines how much resistance is applied to a slide, just as the regular Drag variable is used on regular movement. ***There is  a lot of friction built into Unity's base physics material, so to increase slide distance by lessening friction, set this as a negative value.***
 
 **Jump Force (float)** is how much force is applied to the rigid-body to initiate a jump.
 
@@ -70,18 +70,37 @@ This is used both to utilise the look inputs and actively check for if the playe
 These are the functions within the script that contain the bulk of the logic.
 
 #### **Start/StopCrouch**
-Describe the function.
+These set the player's local scale to the appropriate size to simulate a crouch. This implementation may change depending on how we finalise the player in regards to asset usage.
+
+If the player is sprinting, they will initiate a slide when starting a crouch.
 #### **Movement**
-Describe the function.
-#### **ClampSpeed**
-Describe the function.
+This function is likely the largest in the script for obvious reasons. The execution order for the function is as follows:
+* It stores the direction the player is facing in a local variable.
+* If the user is wall-running, it first clamps the speed of the inputs, then adds a force onto the player to help keep them attached to the surface. Otherwise, it skips over the logic.
+* If it skips the wall run logic, then it applies both extra gravity onto the player, along with the **Drag** to help make movements feel snappier when stopping.
+* It then checks if the player both *can* jump, and is trying to. If both conditions are met, then a jump is triggered.
+* After all of that, it clamps the inputs to keep them from exceeding expected values.
+* Then, it creates two local floats that act as movement modifiers to slow down movement impulses in the air.
+* If the player is crouched, it drastically reduces forward and backward movement.
+* Finally, forces are applied to the rigid-body for both X and Z-axis movements, taking into account the moveImpulse variable to determine the acceleration.
+#### **ClampSpeed (return type Vector2)**
+This function checks to see if the player has already reached or exceeded the determined max speed, and prevents any further speed increases if so.
 #### **Jump/ResetJump**
-Describe the function.
+If the player is wall-running, it will then call the WallJump function and return.
+
+Otherwise, it will first ensure it's grounded and can jump, then does the following:
+* Sets 'canJump' (a private boolean) to false,
+* Adds an upwards force on the rigid-body based on the value of the 'jumpForce' variable.
+* Finally, it invokes the ResetJump function after a predetermined amount of time, which then sets 'canJump' back to true.
 #### **Look**
-Describe the function.
+This function takes the mouse inputs (or right-stick by default for controllers), applies any sensitivity modifiers, and then sets the local rotations of the player cam for both the X and Y inputs and the orientation transform for only the Y rotation.
 #### **Drag**
-Describe the function.
-#### **FindRelativeVelocity**
+Firstly, **drag is only applied when grounded.** If you're airborne, you will not be slowed down by the forces applied by this function.
+
+This function checks for various conditions relating to how the X and Y magnitudes compare to both the drag **threshold (private float)** and the input of the player, then applies a slight force in the opposing direction of where the player is moving to tighten up the stopping speed.
+
+This also brings the X and Z velocity values of the rigid-body to be closer to the max speed when the set value is exceeded, while maintaining the Y velocity.
+#### **FindRelativeVelocity (return type Vector2)**
 Describe the function.
 #### **IsFloor**
 Describe the function.
