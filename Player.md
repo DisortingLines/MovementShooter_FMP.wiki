@@ -1,3 +1,5 @@
+***THIS PAGE IS NOT FINISHED, PLEASE BE PATIENT AS I SLOWLY FILL OUT ALL THE CATEGORIES.***
+
 Here is the sub-directory for all things regarding the player systems, most notably movement.
 
 Note that anything regarding the weapon functionality will not be listed here, but rather within the Weapons sub-category.
