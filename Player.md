@@ -43,5 +43,5 @@ Here are the exposed variables for the Player Controller script. You shouldn't n
 
 **Wall Layer (Layer Mask)** determines what layer masks can be used to check for suitable walls to run on.
 
-**Wall Jump Force (float) is how much force the player jumps off of attached walls with, just like the regular jump.
+**Wall Jump Force (float)** is how much force the player jumps off of attached walls with, just like the regular jump.
 
