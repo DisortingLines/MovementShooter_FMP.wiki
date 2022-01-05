@@ -8,4 +8,6 @@ This section will cover the player controller, which manages the player movement
 
 ## Editor
 
-Here are the exposed variables for the Player
+Here are the exposed variables for the Player Controller script. You shouldn't need to modify anything past these.
+
+![Exposed Editor Variables](https://imgur.com/a/r2sVHCY)
