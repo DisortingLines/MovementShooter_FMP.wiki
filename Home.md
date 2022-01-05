@@ -2,5 +2,5 @@ This is the wiki for our project. There will be links here that direct to each o
 
 Directory:
 * [Player](<https://github.com/DisortingLines/MovementShooter_FMP/wiki/Player-Home>)
-* AI
+* [AI](<https://github.com/DisortingLines/MovementShooter_FMP/wiki/AI-Home>)
 * Weapons
